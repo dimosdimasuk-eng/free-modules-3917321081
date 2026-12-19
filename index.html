@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Models</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #222222;
+    --muted: #777777;
+    --line: #e2e2e2;
+    --accent: #333333;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 24px;
+  }
+  header h1 {
+    font-size: 22px;
+    font-weight: 400;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav button {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 8px 14px;
+    font: inherit;
+    cursor: pointer;
+  }
+  nav button.active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  main {
+    padding: 24px;
+  }
+  .empty {
+    color: var(--muted);
+    padding: 40px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    padding: 16px;
+  }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .card a {
+    display: inline-block;
+    color: var(--text);
+    border: 1px solid var(--accent);
+    padding: 6px 12px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 16px 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>3D Models</h1>
+</header>
+
+<nav id="nav"></nav>
+
+<main>
+  <div id="content"></div>
+</main>
+
+<footer>Бесплатные 3D модели для скачивания</footer>
+
+<script>
+  // Добавляйте модели сюда:
+  // { category: "gta5", title: "Название", description: "Описание", file: "https://ссылка-на-файл" }
+  const MODELS = [];
+
+  const CATEGORIES = [
+    { id: "gta5", name: "GTA 5" },
+    { id: "minecraft", name: "Minecraft" },
+    { id: "roblox", name: "Roblox" },
+    { id: "weapons", name: "Weapons" },
+    { id: "other", name: "Other" }
+  ];
+
+  let current = CATEGORIES[0].id;
+
+  const nav = document.getElementById("nav");
+  const content = document.getElementById("content");
+
+  function renderNav() {
+    nav.innerHTML = "";
+    CATEGORIES.forEach(function (cat) {
+      const btn = document.createElement("button");
+      btn.textContent = cat.name;
+      if (cat.id === current) btn.classList.add("active");
+      btn.addEventListener("click", function () {
+        current = cat.id;
+        render();
+      });
+      nav.appendChild(btn);
+    });
+  }
+
+  function renderContent() {
+    content.innerHTML = "";
+    const items = MODELS.filter(function (m) { return m.category === current; });
+
+    if (items.length === 0) {
+      const p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "В этой категории пока нет моделей.";
+      content.appendChild(p);
+      return;
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    items.forEach(function (m) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const h = document.createElement("h3");
+      h.textContent = m.title;
+
+      const d = document.createElement("p");
+      d.textContent = m.description || "";
+
+      const a = document.createElement("a");
+      a.href = m.file;
+      a.textContent = "Скачать";
+      a.setAttribute("download", "");
+
+      card.appendChild(h);
+      card.appendChild(d);
+      card.appendChild(a);
+      grid.appendChild(card);
+    });
+    content.appendChild(grid);
+  }
+
+  function render() {
+    renderNav();
+    renderContent();
+  }
+
+  render();
+</script>
+
+</body>
+</html>
