@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weapons — 3D Models</title>
+<title>3D Models</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -48,32 +48,9 @@
   main {
     padding: 24px;
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    border: 1px solid var(--line);
-    padding: 16px;
-  }
-  .card h3 {
-    font-size: 17px;
-    font-weight: 400;
-    margin-bottom: 6px;
-  }
-  .card p {
+  .empty {
     color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 12px;
-  }
-  .card a {
-    display: inline-block;
-    color: var(--text);
-    border: 1px solid var(--accent);
-    padding: 6px 12px;
-    text-decoration: none;
-    font-size: 14px;
+    padding: 40px 0;
   }
   footer {
     border-top: 1px solid var(--line);
@@ -86,7 +63,7 @@
 <body>
 
 <header>
-  <h1>Weapons — 3D Models</h1>
+  <h1>3D Models</h1>
 </header>
 
 <nav>
@@ -99,7 +76,7 @@
 </nav>
 
 <main>
-  <p style="color:#777;">В этой категории пока нет моделей.</p>
+  <p class="empty">Выберите категорию в меню выше.</p>
 </main>
 
 <footer>Бесплатные 3D модели для скачивания</footer>
