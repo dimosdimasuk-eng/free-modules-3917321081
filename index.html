@@ -73,6 +73,11 @@
     font-size: 14px;
     margin-bottom: 12px;
   }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .card a {
     display: inline-block;
     color: var(--text);
@@ -104,9 +109,15 @@
 <footer>Бесплатные 3D модели для скачивания</footer>
 
 <script>
-  // Добавляйте модели сюда:
-  // { category: "gta5", title: "Название", description: "Описание", file: "https://ссылка-на-файл" }
-  const MODELS = [];
+  const MODELS = [
+    {
+      category: "gta5",
+      title: "Ganster",
+      description: "Бандит",
+      file: "https://github.com/USER/REPO/raw/main/gta5/Ganster.zip",
+      obj: "https://github.com/USER/REPO/raw/main/gta5/Ganster.obj"
+    }
+  ];
 
   const CATEGORIES = [
     { id: "gta5", name: "GTA 5" },
@@ -135,6 +146,14 @@
     });
   }
 
+  function makeLink(href, label) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    a.setAttribute("download", "");
+    return a;
+  }
+
   function renderContent() {
     content.innerHTML = "";
     const items = MODELS.filter(function (m) { return m.category === current; });
@@ -149,6 +168,7 @@
 
     const grid = document.createElement("div");
     grid.className = "grid";
+
     items.forEach(function (m) {
       const card = document.createElement("div");
       card.className = "card";
@@ -159,16 +179,18 @@
       const d = document.createElement("p");
       d.textContent = m.description || "";
 
-      const a = document.createElement("a");
-      a.href = m.file;
-      a.textContent = "Скачать";
-      a.setAttribute("download", "");
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      if (m.file) actions.appendChild(makeLink(m.file, "Скачать"));
+      if (m.obj) actions.appendChild(makeLink(m.obj, "Скачать OBJ"));
 
       card.appendChild(h);
       card.appendChild(d);
-      card.appendChild(a);
+      card.appendChild(actions);
       grid.appendChild(card);
     });
+
     content.appendChild(grid);
   }
 
