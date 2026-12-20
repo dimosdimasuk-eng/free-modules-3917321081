@@ -165,30 +165,20 @@
     }
   }
 
+<script>
+  async function loadContent() {
+    let response = await fetch('/iblock.html');
+    if (!response.ok) {
+      response = await fetch('/iblock');
+    }
+    if (response.ok) {
+      document.getElementById('content').innerHTML = await response.text();
+    }
+  }
+
   loadContent();
 </script>
-
-<footer>Бесплатные 3D модели для скачивания</footer>
-
-<script>
-  document.addEventListener('contextmenu', function (e) {
-    e.preventDefault();
-  });
-
-  document.addEventListener('selectstart', function (e) {
-    e.preventDefault();
-  });
-
-  document.addEventListener('dragstart', function (e) {
-    e.preventDefault();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey && ['a', 'c', 'x', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
-      e.preventDefault();
-    }
-  });
-</script>
-
+  
+<footer>Бесплатные 3D модели для скачивания</footer
 </body>
 </html>
