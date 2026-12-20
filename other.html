@@ -156,17 +156,6 @@
 
 <script>
   async function loadContent() {
-    let response = await fetch('/other-cards.html');
-    if (!response.ok) {
-      response = await fetch('/other-cards');
-    }
-    if (response.ok) {
-      document.getElementById('content').innerHTML = await response.text();
-    }
-  }
-
-<script>
-  async function loadContent() {
     let response = await fetch('/iblock.html');
     if (!response.ok) {
       response = await fetch('/iblock');
@@ -178,7 +167,8 @@
 
   loadContent();
 </script>
-  
-<footer>Бесплатные 3D модели для скачивания</footer
+
+<footer>Бесплатные 3D модели для скачивания</footer>
+
 </body>
 </html>
