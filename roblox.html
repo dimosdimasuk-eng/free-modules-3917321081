@@ -6,87 +6,118 @@
 <title>Roblox</title>
 <style>
   :root {
-    --bg: #ffffff;
-    --text: #222222;
-    --muted: #777777;
-    --line: #e2e2e2;
-    --accent: #333333;
+    --paper: #fbf6ec;
+    --ink: #2b2a28;
+    --soft: #7a6f63;
+    --line: #e4d9c6;
+    --red: #b8463a;
+    --green: #3f6b4a;
+    --gold: #c9973b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(201,151,59,.08) 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 30%, rgba(63,107,74,.06) 0 2px, transparent 3px),
+      var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
   }
   header {
-    border-bottom: 1px solid var(--line);
-    padding: 20px 24px;
+    padding: 28px 24px 18px;
+    border-bottom: 2px dashed var(--line);
+    text-align: center;
   }
   header h1 {
-    font-size: 22px;
+    font-size: 30px;
     font-weight: 400;
   }
   nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 16px 24px;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 24px;
     border-bottom: 1px solid var(--line);
   }
   nav a {
-    color: var(--text);
+    color: var(--ink);
+    background: #fffdf7;
     border: 1px solid var(--line);
-    padding: 8px 14px;
+    border-radius: 14px 4px 14px 4px;
+    padding: 6px 14px;
     text-decoration: none;
     font-size: 16px;
   }
   nav a:hover {
-    border-color: var(--accent);
+    color: var(--red);
+    border-color: var(--red);
   }
   main {
-    padding: 24px;
+    padding: 28px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
   }
   .card {
+    background: #fffdf7;
     border: 1px solid var(--line);
-    padding: 16px;
+    border-radius: 6px 18px 6px 18px;
+    padding: 14px 14px 18px;
+    box-shadow: 2px 3px 0 var(--line);
   }
+  .card:nth-child(odd) { transform: rotate(-0.4deg); }
+  .card:nth-child(even) { transform: rotate(0.4deg); }
   .card img {
     display: block;
     width: 100%;
     height: 200px;
-    object-fit: cover;
+    object-fit: contain;
     margin-bottom: 12px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: #efe7d6;
+    -webkit-user-drag: none;
+    pointer-events: none;
   }
   .card h3 {
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 400;
-    margin-bottom: 6px;
+    margin-bottom: 2px;
   }
   .card p {
-    color: var(--muted);
-    font-size: 14px;
+    color: var(--soft);
+    font-style: italic;
+    font-size: 15px;
     margin-bottom: 12px;
   }
   .card a {
     display: inline-block;
-    color: var(--text);
-    border: 1px solid var(--accent);
-    padding: 6px 12px;
+    color: #fffdf7;
+    background: var(--green);
+    border-radius: 10px 3px 10px 3px;
+    padding: 6px 14px;
     text-decoration: none;
     font-size: 14px;
   }
+  .card a:hover { background: var(--red); }
   footer {
-    border-top: 1px solid var(--line);
-    padding: 16px 24px;
-    color: var(--muted);
-    font-size: 14px;
+    margin-top: 12px;
+    border-top: 2px dashed var(--line);
+    padding: 18px 24px;
+    text-align: center;
+    color: var(--soft);
+    font-size: 15px;
   }
 </style>
 </head>
@@ -117,6 +148,26 @@
 </main>
 
 <footer>Бесплатные 3D модели для скачивания</footer>
+
+<script>
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener('selectstart', function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener('dragstart', function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && ['a', 'c', 'x', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+  });
+</script>
 
 </body>
 </html>
