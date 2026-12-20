@@ -156,8 +156,13 @@
 
 <script>
   async function loadContent() {
-    const response = await fetch('other-cards.html');
-    document.getElementById('content').innerHTML = await response.text();
+    let response = await fetch('/other-cards.html');
+    if (!response.ok) {
+      response = await fetch('/other-cards');
+    }
+    if (response.ok) {
+      document.getElementById('content').innerHTML = await response.text();
+    }
   }
 
   loadContent();
