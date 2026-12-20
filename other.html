@@ -149,55 +149,19 @@
   <a href="minecraft.html">Minecraft</a>
   <a href="roblox.html">Roblox</a>
   <a href="weapons.html">Weapons</a>
-  <a href="other">Other</a>
+  <a href="other.html">Other</a>
 </nav>
 
-<main>
-  <div class="grid">
-    <div class="card">
-      <img src="https://res.cloudinary.com/we1dlum2/image/upload/f_auto,q_auto/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA" alt="pig">
-      <h3>pig</h3>
-      <p>свиня</p>
-      <a href="other/pig.zip" download>Скачать obj</a>
-    </div>
-    <div class="card">
-      <img src="https://i.ibb.co/VY2SjN7f/image.png" alt="Head skeleton">
-      <h3>Head skeleton</h3>
-      <p>голова скелета</p>
-      <a href="other/Head-skeleton.zip" download>Скачать obj</a>
-    </div>
-    <div class="card">
-      <img src="https://i.ibb.co/d0LWWhPh/image.png" alt="Luna">
-      <h3>Luna</h3>
-      <p>луна</p>
-      <a href="other/Luna.zip" download>Скачать obj</a>
-    </div>
-    <div class="card">
-      <img src="https://i.ibb.co/Vct6Jc5m/image.png" alt="Earth">
-      <h3>Earth</h3>
-      <p>земля</p>
-      <a href="other/Earth.zip" download>Скачать obj</a>
-    </div>
-    <div class="card">
-      <img src="https://i.ibb.co/bMfSYtxk/image.png" alt="Goose">
-      <h3>Goose</h3>
-      <p>гусь</p>
-      <a href="other/goose.zip" download>Скачать obj</a>
-    </div>
-    <div class="card">
-      <img src="https://i.ibb.co/xKwkBdHJ/image.png" alt="Snowman">
-      <h3>Snowman</h3>
-      <p>снеговик</p>
-      <a href="other/snowman.zip" download>Скачать obj</a>
-    </div>
-    <div class="card">
-      <img src="https://i.ibb.co/h0RWDkK/image.png" alt="Jupiter">
-      <h3>Jupiter</h3>
-      <p>юпитер</p>
-      <a href="other/Jupiter.zip" download>Скачать obj</a>
-    </div>
-  </div>
-</main>
+<main id="content"></main>
+
+<script>
+  async function loadContent() {
+    const response = await fetch('other-cards.html');
+    document.getElementById('content').innerHTML = await response.text();
+  }
+
+  loadContent();
+</script>
 
 <footer>Бесплатные 3D модели для скачивания</footer>
 
