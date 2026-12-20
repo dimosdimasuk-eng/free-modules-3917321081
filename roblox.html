@@ -57,6 +57,13 @@
     border: 1px solid var(--line);
     padding: 16px;
   }
+  .card img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 12px;
+  }
   .card h3 {
     font-size: 17px;
     font-weight: 400;
@@ -99,8 +106,14 @@
 </nav>
 
 <main>
-  <!-- добавляйте карточки моделей Roblox сюда -->
-  <p style="color:#777;">В этой категории пока нет моделей.</p>
+  <div class="grid">
+    <div class="card">
+      <img src="https://i.ibb.co/ymcT3r2V/image.png" alt="Roblox">
+      <h3>Roblox</h3>
+      <p>роблокс</p>
+      <a href="other/roblox.zip" download>Скачать obj</a>
+    </div>
+  </div>
 </main>
 
 <footer>Бесплатные 3D модели для скачивания</footer>
