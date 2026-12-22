@@ -4,6 +4,7 @@
   });
 
   document.addEventListener('selectstart', function (e) {
+    if (e.target.closest('input, textarea, [contenteditable="true"]')) return;
     e.preventDefault();
   });
 
@@ -12,7 +13,10 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey && ['a', 'c', 'x', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+    const key = e.key.toLowerCase();
+    const isInput = e.target.closest('input, textarea, [contenteditable="true"]');
+
+    if (e.ctrlKey && !isInput && ['a', 'c', 'x', 'u', 's', 'p'].includes(key)) {
       e.preventDefault();
     }
   });
